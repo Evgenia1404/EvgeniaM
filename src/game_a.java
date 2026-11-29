@@ -1,3 +1,12 @@
+import soil_wheat.ground;
+import soil_wheat.soil;
+import tree_wood.tree;
+import tree_wood.tree_click;
+import tree_wood.wood;
+import well_bucket.bucket;
+import well_bucket.well;
+import well_bucket.well_click;
+
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
@@ -8,17 +17,47 @@ import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Iterator;
 
 public class game_a extends JFrame {
     public BufferedImage bg, gamer;
+    public int wood_count = 0;
+    public int bucket_count = 0;
     public int x = 1012;
     public int y = 325;
     public ArrayList<wood> wood_ = new ArrayList<wood>();
     public ArrayList<tree> tree_ = new ArrayList<tree>();
+    public ArrayList<well> well_ = new ArrayList<well>();
+    public ArrayList<bucket> bucket_ = new ArrayList<bucket>();
+    public ArrayList<ground> ground_ = new ArrayList<ground>();
+    public ArrayList<soil> soil_ = new ArrayList<soil>();
     public KeyListener kl = new KeyListener() {
 
         public boolean show = false;
 
+        public void check_wood() {
+            Iterator<wood> w = wood_.iterator();
+            while (w.hasNext()) {
+                wood g = w.next();
+                if (g.intersect(gamer, x, y)) {
+                    w.remove();
+                    wood_count++;
+                }
+            }
+            repaint();
+        }
+
+        public void check_bucket() {
+            Iterator<bucket> b = bucket_.iterator();
+            while (b.hasNext()) {
+                bucket g = b.next();
+                if (g.intersect(gamer, x, y)) {
+                    b.remove();
+                    bucket_count++;
+                }
+            }
+            repaint();
+        }
         public void ClickImage() {
             addMouseListener(new MouseAdapter() {
                 @Override
@@ -73,6 +112,9 @@ public class game_a extends JFrame {
                     repaint();
                 }
             }
+            check_wood();
+            check_bucket();
+
             /* if (e.getKeyCode() == KeyEvent.VK_SPACE) {
                 if (wood_.size() > 0) {
                     wood_.remove(new Random().nextInt(wood_.size()));
@@ -98,7 +140,7 @@ public class game_a extends JFrame {
     public game_a() {
 
         try {
-            bg = ImageIO.read(new File("src/img/фон1.png"));
+            bg = ImageIO.read(new File("src/img/фон.png"));
             gamer = ImageIO.read(new File("src/img/чел ф.png"));
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -115,12 +157,25 @@ public class game_a extends JFrame {
                 for (wood w : wood_) {
                     w.draw(g);
                 }
+                for (well w : well_) {
+                    w.draw(g);
+                }
+                for (bucket b : bucket_) {
+                    b.draw(g);
+                }
+                for (ground g_1 : ground_) {
+                    g_1.draw(g);
+                }
+                for (soil s : soil_) {
+                    s.draw(g);
+                }
                 g.drawImage(gamer, x, y, this);
             }
         };
 
         panel.addMouseListener(new tree_click(tree_, wood_, panel));
-
+        panel.addMouseListener(new well_click(well_, bucket_, panel));
+        panel.addMouseListener(new ground(615, 459, ground_, soil_, panel));
         tree_.add(new tree(1273, 270));
 
         tree_.add(new tree(1167, 285));
@@ -155,8 +210,13 @@ public class game_a extends JFrame {
         tree_.add(new tree(1313, 420));
 
         tree_.add(new tree(1262, 440));
+
+        well_.add(new well(735, 400));
+
+        ground_.add(new ground(615, 459, ground_, soil_, panel));
+
         add(panel);
-        setSize(1672, 941);
+        setSize(1671, 941);
         setVisible(true);
         addKeyListener(kl);
         // time.start();
