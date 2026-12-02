@@ -8,7 +8,6 @@ import java.io.File;
 public class well {
     public BufferedImage well;
     public int x, y;
-    public int bucket_count = 0;
 
     public well(int x, int y) {
         this.x = x;

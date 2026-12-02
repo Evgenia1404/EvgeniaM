@@ -1,5 +1,7 @@
 package well_bucket;
 
+import soil_wheat.count;
+
 import javax.swing.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -9,6 +11,7 @@ import java.util.Random;
 public class well_click extends MouseAdapter {
     public ArrayList<well> well_;
     public ArrayList<bucket> bucket_;
+    public ArrayList<count> count_;
     public JPanel panel;
     public int ax, ay;
 
@@ -24,10 +27,9 @@ public class well_click extends MouseAdapter {
         if (SwingUtilities.isLeftMouseButton(e)) {
             for (well w : well_) {
                 if (w.contains(e.getX(), e.getY())) {
-                    ax = new Random().nextInt(50);
+                    ax = new Random().nextInt(40);
                     ay = new Random().nextInt(20);
                     bucket_.add(new bucket(w.x - ax + 43, w.y + ay + 90));
-                    w.bucket_count++;
                     panel.repaint();
                     break;
                 }

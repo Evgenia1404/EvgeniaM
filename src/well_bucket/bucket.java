@@ -5,6 +5,7 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 
+
 public class bucket {
     public BufferedImage bucket;
     public int x, y;
@@ -23,7 +24,6 @@ public class bucket {
     public void draw(Graphics g) {
         g.drawImage(bucket, x, y, null);
     }
-
     public boolean intersect(BufferedImage gamer, int x1, int y1) {
         int left = Math.max(x1, x);
         int right = Math.min(x1 + gamer.getWidth(), x + bucket.getWidth());

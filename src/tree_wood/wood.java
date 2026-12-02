@@ -23,7 +23,6 @@ public class wood {
     public void draw(Graphics g) {
         g.drawImage(wood, x, y, null);
     }
-
     public boolean intersect(BufferedImage gamer, int x1, int y1) {
         int left = Math.max(x1, x);
         int right = Math.min(x1 + gamer.getWidth(), x + wood.getWidth());
