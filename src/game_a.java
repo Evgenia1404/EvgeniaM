@@ -19,7 +19,6 @@ import java.util.Iterator;
 public class game_a extends JFrame {
     public BufferedImage bg, gamer;
     public int wood_count = 0;
-    public int bucket_count = 0;
     public int x = 1012;
     public int y = 325;
     public ArrayList<wood> wood_ = new ArrayList<wood>();

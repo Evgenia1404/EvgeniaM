@@ -1,7 +1,5 @@
 package well_bucket;
 
-import soil_wheat.count;
-
 import javax.swing.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -11,7 +9,6 @@ import java.util.Random;
 public class well_click extends MouseAdapter {
     public ArrayList<well> well_;
     public ArrayList<bucket> bucket_;
-    public ArrayList<count> count_;
     public JPanel panel;
     public int ax, ay;
 
