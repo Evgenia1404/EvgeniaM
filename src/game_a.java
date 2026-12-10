@@ -30,10 +30,12 @@ public class game_a extends JFrame {
     public ArrayList<soil_plant> soil_plant_ = new ArrayList<soil_plant>();
     public ArrayList<plant_wheat> plant_wheat_ = new ArrayList<plant_wheat>();
     public ArrayList<wheat> wheat_ = new ArrayList<wheat>();
-    public announcement_water ann;
+    public ArrayList<table> table_ = new ArrayList<table>();
+    public ArrayList<table_front> table_front_ = new ArrayList<table_front>();
+    public ArrayList<seeds_wheat> seeds_wheat_ = new ArrayList<seeds_wheat>();
+    public announcement_water annw;
+    public announcement_seedswh anns;
     public KeyListener kl = new KeyListener() {
-
-        public final boolean show = false;
 
         public void check_wood() {
             Iterator<wood> w = wood_.iterator();
@@ -65,6 +67,10 @@ public class game_a extends JFrame {
                 if (g.intersect(gamer, x, y)) {
                     b.remove();
                     count.wheat_count++;
+                }
+                if (g.intersect_s(gamer, x, y)) {
+                    b.remove();
+                    count.seed_whcount++;
                 }
             }
             repaint();
@@ -178,8 +184,20 @@ public class game_a extends JFrame {
                 for (wheat w : wheat_) {
                     w.draw(g);
                 }
+                for (table t : table_) {
+                    t.draw(g);
+                }
                 g.drawImage(gamer, x, y, this);
-                if (ann != null) ann.draw(g);
+
+                for (table_front t_f : table_front_) {
+                    t_f.draw(g);
+                }
+                for (seeds_wheat s_w : seeds_wheat_) {
+                    s_w.draw(g);
+                }
+                if (annw != null) annw.draw(g);
+                g.drawImage(gamer, x, y, this);
+                if (anns != null) anns.draw(g);
             }
         };
 
@@ -223,9 +241,18 @@ public class game_a extends JFrame {
         well_.add(new well(735, 400));
 
         ground_.add(new ground(615, 459, ground_, soil_, soil_plant_, plant_wheat_, wheat_, panel));
+        //ground_.add(new ground(575, 475, ground_, soil_, soil_plant_, plant_wheat_, wheat_, panel));
+        //ground_.add(new ground(607, 434, ground_, soil_, soil_plant_, plant_wheat_, wheat_, panel));
+        //ground_.add(new ground(630, 441, ground_, soil_, soil_plant_, plant_wheat_, wheat_, panel));
+        //ground_.add(new ground(630, 450, ground_, soil_, soil_plant_, plant_wheat_, wheat_, panel));
+        //ground_.add(new ground(586, 450, ground_, soil_, soil_plant_, plant_wheat_, wheat_, panel));
+        //ground_.add(new ground(562, 459, ground_, soil_, soil_plant_, plant_wheat_, wheat_, panel));
+        //ground_.add(new ground(536, 468, ground_, soil_, soil_plant_, plant_wheat_, wheat_, panel));
 
+        table_.add(new table(450, 315, table_, table_front_, seeds_wheat_, panel));
         add(panel);
-        ann = new announcement_water(panel);
+        annw = new announcement_water(panel);
+        anns = new announcement_seedswh(panel);
         setSize(1671, 941);
         setVisible(true);
         addKeyListener(kl);

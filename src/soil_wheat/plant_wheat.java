@@ -16,7 +16,7 @@ public class plant_wheat extends MouseAdapter {
     public ArrayList<plant_wheat> plant_wheat_;
     public ArrayList<wheat> wheat_;
     public JPanel panel;
-    public int ax, ay;
+    public int ax, ay, axs, ays;
 
     public plant_wheat(int x, int y, ArrayList<plant_wheat> plant_wheat_, ArrayList<wheat> wheat_, JPanel panel) {
         this.x = x;
@@ -49,7 +49,9 @@ public class plant_wheat extends MouseAdapter {
             if (contains(e.getX(), e.getY())) {
                 ax = new Random().nextInt(15);
                 ay = new Random().nextInt(10);
-                wheat_.add(new wheat(x + ax, y - ay));
+                axs = new Random().nextInt(6);
+                ays = new Random().nextInt(3);
+                wheat_.add(new wheat(x + ax, y - ay, x + ax + -3 + axs, y - ay - 1 + ays));
                 plant_wheat_.remove(this);
                 panel.removeMouseListener(this);
                 panel.repaint();

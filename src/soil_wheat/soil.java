@@ -18,6 +18,7 @@ public class soil extends MouseAdapter {
     public ArrayList<plant_wheat> plant_wheat_;
     public ArrayList<wheat> wheat_;
     public JPanel panel;
+    public boolean growing = false;
 
     public soil(int x, int y, ArrayList<soil> soil_, ArrayList<soil_plant> soil_plant_, ArrayList<plant_wheat> plant_wheat_, ArrayList<wheat> wheat_, JPanel panel) {
         this.x = x;
@@ -47,9 +48,17 @@ public class soil extends MouseAdapter {
 
     @Override
     public void mousePressed(MouseEvent e) {
-
+        if (growing) return;
         if (SwingUtilities.isLeftMouseButton(e) && contains(e.getX(), e.getY())) {
-            if (contains(e.getX(), e.getY())) {
+            if (count.seed_whcount == 0) {
+                announcement_seedswh.visible = true;
+                panel.repaint();
+                return;
+            }
+            growing = true;
+            count.seed_whcount--;
+
+
                 soil_plant_.add(new soil_plant(x, y, soil_plant_, plant_wheat_, wheat_, panel));
                 soil_.remove(this);
                 panel.removeMouseListener(this);
@@ -57,6 +66,5 @@ public class soil extends MouseAdapter {
             }
         }
     }
-}
 
 

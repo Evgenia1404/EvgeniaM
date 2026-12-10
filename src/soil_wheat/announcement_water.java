@@ -18,7 +18,7 @@ public class announcement_water extends MouseAdapter {
         try {
 
             announcement_water = ImageIO.read(new File("src/img/announcement_water.png"));
-            ok = ImageIO.read(new File("src/img/OK.png"));
+            ok = ImageIO.read(new File("src/img/ok.png"));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -28,7 +28,7 @@ public class announcement_water extends MouseAdapter {
     public void draw(Graphics g) {
         if (!visible) return;
         g.drawImage(announcement_water, 140, 267, null);
-        g.drawImage(ok, 560, 482, null);
+        g.drawImage(ok, 610, 498, null);
     }
 
     @Override
