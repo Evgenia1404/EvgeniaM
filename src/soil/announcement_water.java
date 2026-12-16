@@ -1,4 +1,4 @@
-package soil_wheat;
+package soil;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -8,18 +8,17 @@ import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
 
-
-public class announcement_seedswh extends MouseAdapter {
+public class announcement_water extends MouseAdapter {
     public static boolean visible = false;
-    public BufferedImage ok, announcement_seedswh;
+    public BufferedImage ok, announcement_water;
     public JPanel panel;
 
-    public announcement_seedswh(JPanel panel) {
+    public announcement_water(JPanel panel) {
         this.panel = panel;
         try {
 
-            announcement_seedswh = ImageIO.read(new File("src/img/announcement_seedswh.png"));
-            ok = ImageIO.read(new File("src/img/ok.png"));
+            announcement_water = ImageIO.read(new File("src/img/soil/announcement_water.png"));
+            ok = ImageIO.read(new File("src/img/soil/ok.png"));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -28,7 +27,7 @@ public class announcement_seedswh extends MouseAdapter {
 
     public void draw(Graphics g) {
         if (!visible) return;
-        g.drawImage(announcement_seedswh, 140, 267, null);
+        g.drawImage(announcement_water, 140, 267, null);
         g.drawImage(ok, 610, 498, null);
     }
 
@@ -42,6 +41,5 @@ public class announcement_seedswh extends MouseAdapter {
         }
     }
 }
-
 
 

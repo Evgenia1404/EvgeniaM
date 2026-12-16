@@ -1,4 +1,4 @@
-import soil_wheat.*;
+import soil.*;
 import tree_wood.tree;
 import tree_wood.tree_click;
 import tree_wood.wood;
@@ -35,6 +35,7 @@ public class game_a extends JFrame {
     public ArrayList<seeds_wheat> seeds_wheat_ = new ArrayList<seeds_wheat>();
     public announcement_water annw;
     public announcement_seedswh anns;
+    public menu menu;
     public KeyListener kl = new KeyListener() {
 
         public void check_wood() {
@@ -156,6 +157,7 @@ public class game_a extends JFrame {
             @Override
             public void paintComponent(Graphics g) {
                 super.paintComponent(g);
+
                 g.drawImage(bg, 0, 0, this);
                 for (tree t : tree_) {
                     t.draw(g);
@@ -196,8 +198,9 @@ public class game_a extends JFrame {
                     s_w.draw(g);
                 }
                 if (annw != null) annw.draw(g);
-                g.drawImage(gamer, x, y, this);
+
                 if (anns != null) anns.draw(g);
+                if (menu != null) menu.draw(g);
             }
         };
 
@@ -253,6 +256,7 @@ public class game_a extends JFrame {
         add(panel);
         annw = new announcement_water(panel);
         anns = new announcement_seedswh(panel);
+        menu = new menu(panel);
         setSize(1671, 941);
         setVisible(true);
         addKeyListener(kl);

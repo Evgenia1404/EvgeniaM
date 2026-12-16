@@ -1,6 +1,7 @@
 package well_bucket;
 
 import javax.imageio.ImageIO;
+import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -9,20 +10,21 @@ import java.io.File;
 public class bucket {
     public BufferedImage bucket;
     public int x, y;
+    public JPanel panel;
 
 
     public bucket(int x, int y) {
         this.x = x;
         this.y = y;
         try {
-            bucket = ImageIO.read(new File("src/img/bucket.png"));
+            bucket = ImageIO.read(new File("src/img/well_bucket/bucket.png"));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
 
     public void draw(Graphics g) {
-        g.drawImage(bucket, x, y, null);
+        g.drawImage(bucket, x, y, panel);
     }
     public boolean intersect(BufferedImage gamer, int x1, int y1) {
         int left = Math.max(x1, x);

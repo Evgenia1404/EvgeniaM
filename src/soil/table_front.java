@@ -1,4 +1,4 @@
-package soil_wheat;
+package soil;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -26,8 +26,8 @@ public class table_front extends MouseAdapter {
         this.panel = panel;
 
         try {
-            table_front = ImageIO.read(new File("src/img/table_front.png"));
-            cross = ImageIO.read(new File("src/img/cross.png"));
+            table_front = ImageIO.read(new File("src/img/soil/table_front.png"));
+            cross = ImageIO.read(new File("src/img/soil/cross.png"));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -36,8 +36,8 @@ public class table_front extends MouseAdapter {
     }
 
     public void draw(Graphics g) {
-        g.drawImage(table_front, 286, 107, null);
-        g.drawImage(cross, 0, 0, null);
+        g.drawImage(table_front, 286, 107, panel);
+        g.drawImage(cross, 0, 0, panel);
     }
 
     public boolean cross_contains(int px, int py) {

@@ -1,6 +1,7 @@
 package tree_wood;
 
 import javax.imageio.ImageIO;
+import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -8,13 +9,14 @@ import java.io.File;
 public class wood {
     public BufferedImage wood;
     public int x, y;
+    public JPanel panel;
 
 
     public wood(int x, int y) {
         this.x = x;
         this.y = y;
         try {
-            wood = ImageIO.read(new File("src/img/wood.png"));
+            wood = ImageIO.read(new File("src/img/tree_wood/wood.png"));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

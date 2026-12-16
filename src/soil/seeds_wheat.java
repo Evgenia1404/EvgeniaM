@@ -1,4 +1,4 @@
-package soil_wheat;
+package soil;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -23,7 +23,7 @@ public class seeds_wheat extends MouseAdapter {
         this.panel = panel;
 
         try {
-            seeds_wheat = ImageIO.read(new File("src/img/seeds_wheat.png"));
+            seeds_wheat = ImageIO.read(new File("src/img/soil/seeds_wheat.png"));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -31,7 +31,7 @@ public class seeds_wheat extends MouseAdapter {
     }
 
     public void draw(Graphics g) {
-        g.drawImage(seeds_wheat, x + 50, y + 2, null);
+        g.drawImage(seeds_wheat, x + 50, y + 2, panel);
     }
 
     public boolean contains(int px, int py) {

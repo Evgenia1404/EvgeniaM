@@ -1,6 +1,7 @@
-package soil_wheat;
+package soil;
 
 import javax.imageio.ImageIO;
+import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.image.BufferedImage;
@@ -9,6 +10,7 @@ import java.io.File;
 public class wheat extends MouseAdapter {
     public BufferedImage wheat, seeds_wh;
     public int x, y, xs, ys;
+    public JPanel panel;
 
     public wheat(int x, int y, int xs, int ys) {
         this.x = x;
@@ -16,16 +18,16 @@ public class wheat extends MouseAdapter {
         this.xs = xs;
         this.ys = ys;
         try {
-            wheat = ImageIO.read(new File("src/img/wheat.png"));
-            seeds_wh = ImageIO.read(new File("src/img/seeds_wh.png"));
+            wheat = ImageIO.read(new File("src/img/soil/wheat.png"));
+            seeds_wh = ImageIO.read(new File("src/img/soil/seeds_wh.png"));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
 
     public void draw(Graphics g) {
-        g.drawImage(seeds_wh, xs, ys, null);
-        g.drawImage(wheat, x, y, null);
+        g.drawImage(seeds_wh, xs, ys, panel);
+        g.drawImage(wheat, x, y, panel);
     }
 
     public boolean intersect(BufferedImage gamer, int x1, int y1) {
